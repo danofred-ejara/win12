@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>WIN12 – Accueil Marketing Fintech</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--v:#8758FF;--p:#E2D6FF;--d:#11003D;--k:#00171F;--m:#FFEB69;--bg:#F6F2FF;--line:rgba(17,0,61,.1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--k);background:#fff;font-size:17px;line-height:1.55}
+h1,h2,h3,h4{font-family:'Sora','Inter',sans-serif;margin:0;color:var(--d);letter-spacing:-.02em;line-height:1.12}
+h1{font-size:clamp(38px,5.2vw,64px);color:#fff}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:19px;line-height:1.3}
+p{margin:0}
+a{color:inherit}
+.w{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.ico{width:22px;height:22px;flex:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:rgba(17,0,61,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,214,255,.14)}
+.nav-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding-top:8px;padding-bottom:8px}
+.logo{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px dashed rgba(226,214,255,.6);border-radius:12px;font-weight:700;font-size:15px;color:#fff;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:500;font-size:15px;color:var(--p);text-decoration:none;transition:background .2s,color .2s}
+.links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.links a.on{background:rgba(255,255,255,.12);color:#fff}
+
+/* buttons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;font-family:'Sora','Inter',sans-serif;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.b:hover{transform:translateY(-2px)}
+.b-y{background:var(--m);color:var(--d);box-shadow:0 10px 30px rgba(255,235,105,.25)}
+.b-y:hover{box-shadow:0 14px 36px rgba(255,235,105,.4)}
+.b-g{border-color:rgba(226,214,255,.4);color:#fff;background:rgba(255,255,255,.04)}
+.b-g:hover{background:rgba(255,255,255,.1)}
+.b-d{background:var(--d);color:#fff}
+.b-d:hover{box-shadow:0 14px 30px rgba(17,0,61,.3)}
+.b-sm{min-height:44px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;background:var(--d);overflow:hidden;isolation:isolate;padding:72px 0 120px}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;animation:zoom 24s ease-in-out infinite alternate}
+.hero-bg .glow{position:absolute;inset:0;background:radial-gradient(55% 70% at 85% 15%,rgba(135,88,255,.6),transparent 65%),radial-gradient(40% 50% at 5% 90%,rgba(135,88,255,.3),transparent 70%),linear-gradient(180deg,rgba(17,0,61,.5),var(--d) 100%)}
+.hero-bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(226,214,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(226,214,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 25%,transparent 75%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(226,214,255,.12);border:1px solid rgba(226,214,255,.28);color:var(--p);font-size:14px;font-weight:600;margin-bottom:24px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--m);display:block;animation:ping 2s ease-out infinite}
+.hl{color:var(--m)}
+.sub{margin-top:22px;font-size:clamp(18px,1.8vw,21px);font-weight:600;color:#fff;max-width:52ch}
+.txt{margin-top:14px;font-size:18px;color:var(--p);max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding:0;list-style:none;color:var(--p);font-size:15px;font-weight:500}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--m)}
+
+/* hero visual */
+.vis{position:relative;max-width:470px;margin-left:auto;width:100%}
+.photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.45)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+.fc{position:absolute;background:#fff;color:var(--k);border-radius:18px;padding:16px;box-shadow:0 24px 50px rgba(0,0,0,.28);animation:bob 6s ease-in-out infinite}
+.fc small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--d);background:var(--p);padding:4px 8px;border-radius:6px;width:max-content;margin-bottom:10px}
+.fc1{left:-52px;top:48px;width:232px}
+.fc2{right:-36px;bottom:44px;width:262px;animation-delay:-3s}
+.fc3{right:20px;top:-18px;display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:700;color:var(--d);animation-delay:-1.5s}
+.fc3 span{width:28px;height:28px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center}
+.big{font-family:'Sora',sans-serif;font-weight:700;font-size:28px;color:var(--d);line-height:1;font-variant-numeric:tabular-nums}
+.cap{font-size:12px;color:rgba(0,23,31,.7);margin-top:6px;line-height:1.35}
+.gauge{display:block;width:100%;height:auto;margin-bottom:-6px}
+.gauge .arc{stroke-dasharray:189;stroke-dashoffset:176;animation:sweep 1.8s cubic-bezier(.2,.8,.2,1) both .5s}
+.pb{height:8px;border-radius:99px;background:var(--p);overflow:hidden;margin:10px 0 8px}
+.pb i{display:block;height:100%;width:18%;background:var(--v);border-radius:99px;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both .8s}
+
+/* strip */
+.strip-sec{background:#fff;padding-bottom:24px}
+.strip{position:relative;z-index:5;margin-top:-64px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px rgba(17,0,61,.16);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.step{position:relative;display:flex;gap:16px;align-items:flex-start;padding:28px}
+.step+.step{border-left:1px solid var(--line)}
+.step .num{flex:none;width:44px;height:44px;border-radius:12px;background:var(--d);color:var(--m);font-family:'Sora',sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step p{font-size:15px;color:rgba(0,23,31,.75);margin-top:4px}
+.step h3{font-size:17px}
+.step::after{content:"";position:absolute;right:-9px;top:50%;width:16px;height:16px;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:2}
+.step:last-child::after{display:none}
+
+/* sections */
+.sec{padding:96px 0}
+.sec-bg{background:var(--bg)}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--d);background:var(--p);padding:6px 12px;border-radius:8px;margin-bottom:18px}
+.head{max-width:720px;margin-bottom:48px}
+.head p{margin-top:16px;font-size:19px;color:rgba(0,23,31,.78)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(17,0,61,.1);border-color:rgba(135,88,255,.5)}
+.card-d{background:var(--d);border-color:var(--d);color:var(--p)}
+.card-d:hover{border-color:var(--v)}
+.card-d h2{color:#fff}
+.ibox{width:48px;height:48px;border-radius:14px;background:var(--p);color:var(--d);display:flex;align-items:center;justify-content:center;flex:none}
+.ibox svg{width:24px;height:24px}
+.prob{display:flex;gap:18px;align-items:flex-start}
+.prob h3{margin-bottom:4px}
+.prob p{color:rgba(0,23,31,.78);font-size:16px}
+.c5{grid-column:span 5}
+.c7{grid-column:span 7}
+.c6{grid-column:span 6}
+.stack{display:flex;flex-direction:column;gap:20px}
+
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--d);text-decoration:none;transition:gap .25s}
+.link:hover{gap:14px}
+.link svg{width:18px;height:18px}
+
+/* tools */
+.tool{display:flex;flex-direction:column;gap:14px;min-height:100%}
+.tool .mock{margin-top:auto;border-radius:16px;background:var(--bg);padding:16px;border:1px solid var(--line)}
+.mrow{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--d);margin-bottom:6px}
+.mbar{height:8px;border-radius:99px;background:#fff;overflow:hidden;margin-bottom:12px}
+.mbar:last-child{margin-bottom:0}
+.mbar i{display:block;height:100%;background:var(--v);border-radius:99px;transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both .4s}
+.play{display:flex;align-items:center;gap:14px}
+.play b{width:44px;height:44px;border-radius:50%;background:var(--d);color:var(--m);display:flex;align-items:center;justify-content:center;flex:none}
+.play span{font-size:14px;font-weight:600;color:var(--d)}
+
+.quote{position:relative;overflow:hidden;background:linear-gradient(135deg,#8758FF 0%,#11003D 100%);padding:72px 0}
+.quote p{font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(24px,3.2vw,40px);line-height:1.25;color:#fff;max-width:960px;letter-spacing:-.01em}
+
+/* result */
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.tile{display:flex;flex-direction:column;gap:10px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px;font-weight:600;color:var(--d);font-size:16px;line-height:1.35;transition:transform .3s,border-color .3s}
+.tile:hover{transform:translateY(-3px);border-color:rgba(135,88,255,.5)}
+.tile .ibox{width:40px;height:40px;border-radius:12px;background:var(--d);color:var(--m)}
+.tile .ibox svg{width:20px;height:20px}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;border-radius:999px;background:var(--d);color:#fff;font-size:15px;font-weight:500}
+.pill svg{width:18px;height:18px;color:var(--m)}
+.win{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 70px rgba(17,0,61,.18);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--p)}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:rgba(17,0,61,.25);display:block}
+.win-bar span{margin-left:10px;font-size:13px;font-weight:600;color:var(--d)}
+.win img{display:block;width:100%;height:auto}
+.cap2{margin-top:12px;font-size:14px;color:rgba(0,23,31,.7);text-align:center}
+
+/* routes */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.route{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;min-height:100%}
+.route p{font-size:15.5px;color:rgba(0,23,31,.78)}
+.route .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-weight:600;color:var(--d);padding-top:12px}
+.route .go svg{width:20px;height:20px;transition:transform .25s}
+.route:hover .go svg{transform:translateX(6px)}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:8px;background:var(--p);color:var(--d)}
+.tag-y{background:var(--m)}
+
+/* final cta */
+.fin{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;background:var(--d);padding:80px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
+.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 80% at 50% 0%,rgba(135,88,255,.65),transparent 70%);animation:glowp 5s ease-in-out infinite alternate}
+.fin h2{color:#fff;max-width:720px}
+.fin p{color:var(--p);font-size:19px;max-width:52ch}
+
+footer.foot{background:var(--k);color:#fff;padding:64px 0 40px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:40px}
+.foot a.fl{display:block;color:var(--p);text-decoration:none;padding:6px 0;min-height:32px}
+.foot a.fl:hover{color:var(--m)}
+.foot h4{margin:0 0 12px;font-size:16px;color:#fff}
+.foot small{display:block;margin-top:40px;color:var(--p);font-size:14px}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,235,105,.6)}80%,100%{box-shadow:0 0 0 10px rgba(255,235,105,0)}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes sweep{from{stroke-dashoffset:189}to{stroke-dashoffset:176}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes glowp{from{opacity:.6}to{opacity:1}}
+.rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.12s)}
+.sv{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*.1s)}
+@supports (animation-timeline:view()){
+  .sv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%;animation-delay:0s}
+}
+
+@media (max-width:1000px){
+  .hero-grid,.result{grid-template-columns:minmax(0,1fr)}
+  .vis{margin:24px auto 0}
+  .fc1{left:-12px}.fc2{right:-12px}
+  .strip{grid-template-columns:minmax(0,1fr)}
+  .step+.step{border-left:0;border-top:1px solid var(--line)}
+  .step::after{display:none}
+  .c5,.c7,.c6{grid-column:span 12}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:680px){
+  .sec{padding:64px 0}
+  .g4,.tiles{grid-template-columns:minmax(0,1fr)}
+  .b{width:100%}
+  .fc1{width:190px;top:24px}.fc2{width:210px}
+  .fin{padding:56px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</helmet>
+<div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="w nav-in">
+    <a class="logo" href="Accueil_Marketing_Fintech.dc.html" aria-label="WIN12, accueil (emplacement du logo officiel)">Logo WIN12</a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="Accueil_Marketing_Fintech.dc.html" class="on" aria-current="page">Accueil</a>
+      <a href="Patrimoine.dc.html">Patrimoine</a>
+      <a href="Business.dc.html">Business</a>
+      <a href="Programme.dc.html">Programme</a>
+      <a href="Communaute.dc.html">Communauté</a>
+    </nav>
+    <a class="b b-y b-sm" href="Simulateur.dc.html">Commencer mon diagnostic</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="./assets/b73999bdf796ae21efe2af76f97ea3d7.png" alt="">
+    <div class="glow"></div>
+    <div class="grid"></div>
+  </div>
+  <div class="w hero-grid">
+    <div>
+      <div class="badge rv"><i></i>WIN12 | by Ejara</div>
+      <h1 class="rv" style="--i:1">Construis ta <span class="hl">sécurité financière</span></h1>
+      <p class="sub rv" style="--i:2">Avant de parler d'épargne ou d'investissement, comprends ta situation actuelle.</p>
+      <p class="txt rv" style="--i:3">Le simulateur WIN12 analyse tes revenus et tes dépenses, calcule ton fonds de sécurité et te propose 3 actions concrètes. En quelques minutes.</p>
+      <div class="cta rv" style="--i:4">
+        <a class="b b-y" href="Simulateur.dc.html">Commencer mon diagnostic
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="b b-g" href="Programme.dc.html">Découvrir le programme</a>
+      </div>
+      <ul class="trust rv" style="--i:5">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Gratuit</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Sans engagement</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Résultat en quelques minutes</li>
+      </ul>
+    </div>
+
+    <div class="vis rv" style="--i:2">
+      <div class="photo">
+        <img src="./assets/779045dd05f70a1bb4863c70d73d4bda.png" alt="Jeune femme souriante qui consulte son budget sur son smartphone, un carnet et un café devant elle">
+      </div>
+      <div class="fc fc3">
+        <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#11003D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+        3 actions concrètes
+      </div>
+      <div class="fc fc1">
+        <small>Score de sécurité financière</small>
+        <svg class="gauge" viewBox="0 0 140 76" role="img" aria-label="Jauge du score de sécurité financière">
+          <path d="M 10 70 A 60 60 0 0 1 130 70" fill="none" stroke="#E2D6FF" stroke-width="12" stroke-linecap="round"></path>
+          <path class="arc" d="M 10 70 A 60 60 0 0 1 130 70" fill="none" stroke="#8758FF" stroke-width="12" stroke-linecap="round"></path>
+        </svg>
+        <div class="big">0,4 mois</div>
+        <div class="cap">Exemple de diagnostic : le fonds de sécurité couvre 0,4 mois de dépenses.</div>
+      </div>
+      <div class="fc fc2">
+        <small>Projection</small>
+        <div class="cap" style="margin:0 0 4px;font-size:13px">Si tu mets de côté chaque mois</div>
+        <div class="big">23 000 FCFA</div>
+        <div class="pb"><i></i></div>
+        <div class="cap" style="margin:0">3 mois de fonds de sécurité en environ 20 mois (exemple)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP : ton diagnostic en 3 etapes -->
+<section class="strip-sec">
+  <div class="w">
+    <div class="strip sv" aria-label="Ton diagnostic en trois étapes">
+      <div class="step">
+        <div class="num" aria-hidden="true">1</div>
+        <div><h3>Renseigne tes revenus et tes dépenses</h3><p>Quelques minutes suffisent, une estimation est suffisante pour démarrer.</p></div>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true">2</div>
+        <div><h3>Le simulateur analyse ta situation</h3><p>Score, répartition et fonds de sécurité de 3 mois, puis de 6 mois.</p></div>
+      </div>
+      <div class="step">
+        <div class="num" aria-hidden="true">3</div>
+        <div><h3>Tu repars avec 3 actions</h3><p>Puis tu accèdes aux vidéos de formation du parcours WIN12.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSTAT -->
+<section class="sec sec-bg" style="margin-top:24px">
+  <div class="w">
+    <div class="bento">
+      <div class="card card-d c5 sv" style="display:flex;flex-direction:column;gap:18px;justify-content:space-between">
+        <div>
+          <div class="kick">Le constat</div>
+          <h2>Le manque d'éducation financière rend vulnérable.</h2>
+          <p style="margin-top:20px;font-size:18px">Dans beaucoup de réalités africaines, on gère l'argent au jour le jour.</p>
+          <p style="margin-top:12px;font-size:18px">Ce déséquilibre ne vient pas seulement du contexte économique. Il vient aussi d'un manque de méthode pour gérer ses revenus, distinguer l'essentiel du reste et anticiper.</p>
+        </div>
+        <div><a class="b b-y" href="Simulateur.dc.html">Faire le point sur ma situation</a></div>
+      </div>
+      <div class="c7 stack">
+        <div class="card sv">
+          <div class="prob">
+            <div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></div>
+            <div><h3>Des revenus souvent irréguliers</h3><p>Difficile de planifier quand le revenu varie d'un mois à l'autre.</p></div>
+          </div>
+        </div>
+        <div class="card sv" style="--i:1">
+          <div class="prob">
+            <div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"></path><path d="M17 11a3 3 0 1 0 0-6M21 20v-1a4 4 0 0 0-3-3.8"></path></svg></div>
+            <div><h3>Des charges familiales et des tontines qui pèsent sur le budget</h3><p>Des engagements importants, rarement pris en compte dans un plan d'ensemble.</p></div>
+          </div>
+        </div>
+        <div class="card sv" style="--i:2">
+          <div class="prob">
+            <div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg></div>
+            <div><h3>Et quand l'imprévu arrive…</h3><p>Perte d'emploi, activité qui s'arrête, dépense urgente : il n'y a souvent pas de filet de sécurité.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI WIN12 -->
+<section class="sec">
+  <div class="w">
+    <div class="head sv">
+      <div class="kick">Pourquoi WIN12 ?</div>
+      <h2>WIN12, le programme pour construire autrement.</h2>
+      <p>WIN12 a été conçu pour répondre à cette réalité. C'est un programme de formation appliquée qui donne une méthodologie claire pour gérer ses finances, prendre de meilleures décisions et construire progressivement sa stabilité financière.</p>
+    </div>
+    <p class="sv" style="font-weight:700;color:var(--d);margin-bottom:16px">Ejara a développé deux outils complémentaires :</p>
+    <div class="bento">
+      <article class="card c6 tool sv">
+        <div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"></path></svg></div>
+        <h3>Le simulateur</h3>
+        <p>Pour faire un état des lieux précis de ta situation actuelle.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="mrow"><span>Besoins</span><span>repère 50 %</span></div><div class="mbar"><i style="width:50%"></i></div>
+          <div class="mrow"><span>Envies</span><span>repère 30 %</span></div><div class="mbar"><i style="width:30%;background:var(--d)"></i></div>
+          <div class="mrow"><span>Épargne</span><span>repère 20 %</span></div><div class="mbar"><i style="width:20%"></i></div>
+        </div>
+        <a class="link" href="Simulateur.dc.html">Essayer le simulateur <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </article>
+      <article class="card c6 tool sv" style="--i:2">
+        <div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M10 9.5l5 2.5-5 2.5z"></path></svg></div>
+        <h3>Les vidéos de formation</h3>
+        <p>Elles t'accompagnent pas à pas pour passer de la connaissance à l'action.</p>
+        <div class="mock" aria-hidden="true">
+          <div class="play"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg></b><span>Une vidéo, puis un exercice concret</span></div>
+          <div class="mbar" style="margin-top:14px"><i style="width:35%"></i></div>
+        </div>
+        <a class="link" href="Programme.dc.html">Voir le parcours <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="w">
+    <p class="sv">Le principe est simple : on ne commence pas à construire sa sécurité financière quand on devient riche. On commence quand on apprend à bien gérer ce que l'on gagne.</p>
+  </div>
+</section>
+
+<!-- CE QUE TU OBTIENS -->
+<section class="sec sec-bg">
+  <div class="w result">
+    <div class="sv">
+      <div class="kick">Ce que tu obtiens concrètement</div>
+      <h2>Ce que le simulateur te donne.</h2>
+      <p style="margin-top:16px;font-size:19px;color:rgba(0,23,31,.78)">En quelques minutes, tu repars avec :</p>
+      <div class="tiles">
+        <div class="tile"><div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9h9"></path><path d="M20.5 15A9 9 0 1 1 9 3.5"></path></svg></div>Une vision claire de la répartition de tes revenus et de tes dépenses</div>
+        <div class="tile"><div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></div>Ton Financial Security Score</div>
+        <div class="tile"><div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M3 10h18M7 15h3"></path></svg></div>Le montant et l'effort nécessaires pour constituer un fonds de sécurité de 3 mois, puis de 6 mois</div>
+        <div class="tile"><div class="ibox" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4M4 12h4M4 17h4"></path><path d="M12 7h8M12 12h8M12 17h8"></path></svg></div>3 actions prioritaires adaptées à ta situation</div>
+      </div>
+      <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg>Puis tu accèdes aux vidéos de formation du parcours WIN12</div>
+    </div>
+    <figure class="sv" style="--i:2;margin:0">
+      <div class="win">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Ton diagnostic WIN12</span></div>
+        <img src="./assets/e8e703bde5d0a741eca314b6274c8b1f.png" alt="Exemple de diagnostic du simulateur WIN12 : score de sécurité financière de 0,4 mois, répartition des dépenses, deux priorités et une projection d'épargne mensuelle de 23 000 FCFA">
+      </div>
+      <figcaption class="cap2">Exemple de diagnostic généré par le simulateur WIN12.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ROUTES -->
+<section class="sec">
+  <div class="w">
+    <div class="head sv">
+      <div class="kick">Aller plus loin</div>
+      <h2>Découvre WIN12 en détail.</h2>
+    </div>
+    <div class="g4">
+      <a class="card route sv" href="Patrimoine.dc.html"><span class="tag">Parcours</span><h3>Patrimoine</h3><p>Fondations solides, puis patrimoine.</p><span class="go">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+      <a class="card route sv" style="--i:1" href="Business.dc.html"><span class="tag tag-y">Bientôt</span><h3>Business</h3><p>Rencontre, challenge, structure.</p><span class="go">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+      <a class="card route sv" style="--i:2" href="Programme.dc.html"><span class="tag">12 mois</span><h3>Programme</h3><p>Une étape par mois.</p><span class="go">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+      <a class="card route sv" style="--i:3" href="Communaute.dc.html"><span class="tag">Telegram</span><h3>Communauté</h3><p>Tu n'avances pas seul.</p><span class="go">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section style="padding:0 0 96px">
+  <div class="w">
+    <div class="fin sv">
+      <h2>Prêt(e) à y voir plus clair ?</h2>
+      <p>Ta simulation est gratuite et te donne une prochaine action claire dès aujourd'hui.</p>
+      <a class="b b-y" href="Simulateur.dc.html">Commence ton parcours WIN12 ici
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="w">
+    <div class="foot-grid">
+      <div>
+        <span class="logo">Logo WIN12</span>
+        <p style="margin-top:20px;color:#E2D6FF;max-width:40ch;font-size:16px">WIN12 | by Ejara. Un programme d'éducation et d'accompagnement financier.</p>
+      </div>
+      <div>
+        <h4>Le programme</h4>
+        <a class="fl" href="Patrimoine.dc.html">Patrimoine</a>
+        <a class="fl" href="Business.dc.html">Business</a>
+        <a class="fl" href="Programme.dc.html">Les 12 mois</a>
+      </div>
+      <div>
+        <h4>Passer à l'action</h4>
+        <a class="fl" href="Simulateur.dc.html">Simulateur</a>
+        <a class="fl" href="Communaute.dc.html">Communauté</a>
+      </div>
+    </div>
+    <small>Contenu éducatif, sans promesse de rendement. [Mentions légales et contact à compléter]</small>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4300}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

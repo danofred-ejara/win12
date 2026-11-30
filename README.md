@@ -7,6 +7,7 @@ Anything left out is listed below.
 
 - `Accueil_Fusion.dc.html`
 - `Accueil_Marketing.dc.html`
+- `Accueil_Marketing_Fintech.dc.html`
 - `Business.dc.html`
 - `Communaute.dc.html`
 - `Main.dc.html`
