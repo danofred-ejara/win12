@@ -20,6 +20,24 @@ body{margin:0}
 .tk{animation:tick .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.15s + .3s)}
 .problem{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:2px solid rgba(226,214,255,.2)}
 .problem:last-child{border-bottom:0}
+.lock{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;background:none;border:0;border-bottom:2px solid rgba(0,23,31,.2);font:inherit;font-weight:700;color:#66767B;cursor:not-allowed;align-self:flex-start}
+.lock:focus-visible{outline:3px solid var(--v);outline-offset:4px;border-radius:4px}
+.lock .tip{position:absolute;left:0;bottom:calc(100% + 12px);width:max-content;max-width:270px;background:var(--d);color:#fff;font-size:13.5px;font-weight:500;line-height:1.4;text-align:left;padding:10px 14px;border-radius:10px;box-shadow:0 12px 28px rgba(17,0,61,.25);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:5}
+.lock .tip::after{content:"";position:absolute;top:100%;left:22px;border:6px solid transparent;border-top-color:var(--d)}
+.lock:hover .tip,.lock:focus-visible .tip{opacity:1;visibility:visible;transform:none}
+.qdeco{position:relative;overflow:hidden;isolation:isolate}
+.qbg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.qdots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.5px,transparent 1.5px);background-size:30px 30px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 100%);mask-image:linear-gradient(90deg,transparent 30%,#000 100%)}
+.qring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.24);animation:float 9s ease-in-out infinite}
+.qring.r1{width:360px;height:360px;right:-100px;top:-140px}
+.qring.r2{width:220px;height:220px;left:-70px;bottom:-100px;border-color:rgba(255,235,105,.45);animation-delay:-4s}
+.qline{position:absolute;right:0;bottom:0;width:34%;height:100%}
+.qline path{animation:dashflow 6s linear infinite}
+.qbars{position:absolute;right:5%;bottom:0;height:62%;display:flex;align-items:flex-end;gap:14px}
+.qbars i{display:block;width:34px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.18);transform-origin:bottom;animation:rise2 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.15s + .3s)}
+.qbars i.y{background:var(--m)}
+@keyframes dashflow{to{stroke-dashoffset:-200}}
+@media (max-width:1000px){.qbars,.qline{display:none}}
 .hero{isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
@@ -123,7 +141,7 @@ body{margin:0}
     <p class="sv" style="font-weight:700;color:var(--d);margin-bottom:20px">Ejara a développé deux outils complémentaires :</p>
     <div class="g2">
       <article class="card sv">
-        <div class="icon-sq" aria-hidden="true">S</div>
+        <div class="icon-sq" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M8.5 7.5h7"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"></path></svg></div>
         <h3>Le simulateur</h3>
         <p>Pour faire un état des lieux précis de ta situation actuelle.</p>
         <a class="link" href="Simulateur.dc.html">Essayer le simulateur
@@ -131,20 +149,29 @@ body{margin:0}
         </a>
       </article>
       <article class="card sv" style="--i:2">
-        <div class="icon-sq" aria-hidden="true">V</div>
+        <div class="icon-sq" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M10 9.5l5 2.5-5 2.5z"></path></svg></div>
         <h3>Les vidéos de formation</h3>
         <p>Elles t'accompagnent pas à pas pour passer de la connaissance à l'action.</p>
-        <a class="link" href="Programme.dc.html">Voir le parcours
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-        </a>
+        <button type="button" class="lock" aria-disabled="true" aria-describedby="tip-parcours">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          Voir le parcours
+          <span class="tip" id="tip-parcours" role="tooltip">Le parcours est accessible uniquement après ta simulation.</span>
+        </button>
       </article>
     </div>
   </div>
 </section>
 
-<section class="sec sec-v" style="padding:72px 0">
-  <div class="wrap">
-    <p class="quote sv">Le principe est simple : on ne commence pas à construire sa sécurité financière quand on devient riche. On commence quand on apprend à bien gérer ce que l'on gagne.</p>
+<section class="sec sec-v qdeco" style="padding:96px 0">
+  <div class="qbg" aria-hidden="true">
+    <div class="qdots"></div>
+    <div class="qring r1"></div>
+    <div class="qring r2"></div>
+    <svg class="qline" viewBox="0 0 480 320" preserveAspectRatio="none"><path d="M0 300 C 90 290, 130 220, 200 205 S 320 130, 380 80 S 450 30, 480 14" fill="none" stroke="rgba(255,235,105,.6)" stroke-width="3" stroke-dasharray="8 12" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg>
+    <div class="qbars"><i style="--i:1;height:30%"></i><i style="--i:2;height:48%"></i><i style="--i:3;height:66%"></i><i style="--i:4;height:84%"></i><i class="y" style="--i:5;height:100%"></i></div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <p class="quote sv" style="max-width:800px">Le principe est simple : on ne commence pas à construire sa sécurité financière quand on devient riche. On commence quand on apprend à bien gérer ce que l'on gagne.</p>
   </div>
 </section>
 
