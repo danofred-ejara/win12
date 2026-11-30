@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>WIN12 – Simulateur</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="win12.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div>
+
+<section class="hero" style="padding-bottom:64px">
+  <div class="blob" style="width:320px;height:320px;top:-100px;right:-60px"></div>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo-ph" href="Main.dc.html" aria-label="WIN12, accueil (emplacement du logo officiel)">Logo WIN12</a>
+      <nav class="links" aria-label="Navigation principale">
+        <a href="Main.dc.html">Accueil</a>
+        <a href="Patrimoine.dc.html">Patrimoine</a>
+        <a href="Business.dc.html">Business</a>
+        <a href="Programme.dc.html">Programme</a>
+        <a href="Communaute.dc.html">Communauté</a>
+      </nav>
+      <a class="btn btn-d" href="Simulateur.dc.html">Faire ma simulation</a>
+    </div>
+  </header>
+  <div class="wrap" style="position:relative;z-index:2;padding-top:40px;max-width:980px">
+    <div class="eyebrow rv"><i></i>Simulateur financier · Gratuit</div>
+    <h1 class="rv" style="--i:1">Ton diagnostic financier, en toute clarté.</h1>
+    <p class="lead rv" style="--i:2">Renseigne tes revenus et tes dépenses. Tu reçois un diagnostic personnalisé, que tu peux télécharger en PDF.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:64px">
+  <div class="wrap g2" style="align-items:start">
+
+    <form class="card sv" aria-label="Formulaire de simulation">
+      <span class="tag">Étape 1 · Tes chiffres</span>
+      <h3 style="font-size:26px">Où va ton argent chaque mois ?</h3>
+      <div class="field">
+        <label for="rev">Revenus mensuels</label>
+        <input id="rev" class="inp" type="text" inputmode="numeric" placeholder="[ montant ]">
+      </div>
+      <hr class="divider">
+      <div class="g2" style="gap:16px">
+        <div class="field"><label for="d1">Logement</label><input id="d1" class="inp" type="text" inputmode="numeric" placeholder="[ montant ]"></div>
+        <div class="field"><label for="d2">Alimentation</label><input id="d2" class="inp" type="text" inputmode="numeric" placeholder="[ montant ]"></div>
+        <div class="field"><label for="d3">Transport</label><input id="d3" class="inp" type="text" inputmode="numeric" placeholder="[ montant ]"></div>
+        <div class="field"><label for="d4">Famille et charges</label><input id="d4" class="inp" type="text" inputmode="numeric" placeholder="[ montant ]"></div>
+        <div class="field"><label for="d5">Loisirs et envies</label><input id="d5" class="inp" type="text" inputmode="numeric" placeholder="[ montant ]"></div>
+        <div class="field"><label for="d6">Épargne actuelle</label><input id="d6" class="inp" type="text" inputmode="numeric" placeholder="[ montant ]"></div>
+      </div>
+      <a class="btn btn-d pulse" href="#diagnostic">Voir mon diagnostic</a>
+      <p style="font-size:15px">Tu n'as pas besoin d'être précis au centime : une estimation suffit pour commencer.</p>
+    </form>
+
+    <div id="diagnostic" style="display:flex;flex-direction:column;gap:24px">
+      <article class="card card-p sv" style="--i:1;gap:22px">
+        <span class="tag tag-m">Étape 2 · Aperçu illustratif de ton diagnostic</span>
+        <h3 style="font-size:26px">Ta répartition, comparée à un repère simple</h3>
+        <div class="bar-row"><div class="lab"><span>Besoins</span><span class="chip" style="min-height:32px;padding:0 12px;font-size:14px">Maîtrisé</span></div><div class="bar" style="background:#fff"><i style="--w:50%"></i></div></div>
+        <div class="bar-row"><div class="lab"><span>Envies</span><span class="chip" style="min-height:32px;padding:0 12px;font-size:14px">À surveiller</span></div><div class="bar" style="background:#fff"><i class="m" style="--w:38%;background:var(--d)"></i></div></div>
+        <div class="bar-row"><div class="lab"><span>Épargne</span><span class="chip" style="min-height:32px;padding:0 12px;font-size:14px">À optimiser</span></div><div class="bar" style="background:#fff"><i style="--w:12%"></i></div></div>
+        <p style="font-size:16px">Un dépassement sur un poste n'est pas forcément un déséquilibre s'il est compensé ailleurs. Les chiffres ci-dessus sont des exemples.</p>
+      </article>
+
+      <article class="card sv" style="--i:2;gap:20px">
+        <span class="tag">Ton fonds de sécurité</span>
+        <div class="g2" style="gap:16px">
+          <div style="background:var(--p);border-radius:20px;padding:20px">
+            <div class="num" style="font-size:40px;color:var(--d)">3 mois</div>
+            <p style="font-size:16px;margin-top:6px">de dépenses essentielles, objectif indicatif en 12 mois</p>
+          </div>
+          <div style="background:var(--d);border-radius:20px;padding:20px">
+            <div class="num" style="font-size:40px;color:var(--m)">6 mois</div>
+            <p style="font-size:16px;margin-top:6px;color:var(--p)">de dépenses essentielles, objectif indicatif en 24 mois</p>
+          </div>
+        </div>
+        <p style="font-size:16px">Le simulateur te montre l'effort d'épargne mensuel à prévoir et les ajustements possibles pour y arriver.</p>
+        <div class="cta-row" style="margin-top:4px">
+          <a class="btn btn-o" href="#diagnostic">Télécharger en PDF</a>
+          <a class="btn btn-d" href="Communaute.dc.html">Rejoindre WIN12 sur Telegram</a>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec sec-d">
+  <div class="wrap g3">
+    <article class="sv" style="display:flex;flex-direction:column;gap:12px">
+      <div class="mb" style="background:var(--m);color:var(--d)" aria-hidden="true">1</div>
+      <h3>Comprends ta situation</h3>
+      <p>Tu vois quels postes sont maîtrisés et lesquels méritent ton attention.</p>
+    </article>
+    <article class="sv" style="--i:1;display:flex;flex-direction:column;gap:12px">
+      <div class="mb" style="background:var(--m);color:var(--d)" aria-hidden="true">2</div>
+      <h3>Évalue ton fonds de sécurité</h3>
+      <p>Tu sais combien de temps il te faut pour constituer 3 à 6 mois de dépenses essentielles.</p>
+    </article>
+    <article class="sv" style="--i:2;display:flex;flex-direction:column;gap:12px">
+      <div class="mb" style="background:var(--m);color:var(--d)" aria-hidden="true">3</div>
+      <h3>Repars avec une action claire</h3>
+      <p>Un diagnostic à télécharger et un groupe pour t'accompagner à l'étape suivante.</p>
+    </article>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="logo-ph">Logo WIN12</span>
+        <p style="margin-top:20px;color:#E2D6FF;max-width:40ch;font-size:16px">WIN12 | by Ejara. Un programme d'éducation et d'accompagnement financier.</p>
+      </div>
+      <div>
+        <h4>Le programme</h4>
+        <a href="Patrimoine.dc.html">Patrimoine</a>
+        <a href="Business.dc.html">Business</a>
+        <a href="Programme.dc.html">Les 12 mois</a>
+      </div>
+      <div>
+        <h4>Passer à l'action</h4>
+        <a href="Simulateur.dc.html">Simulateur</a>
+        <a href="Communaute.dc.html">Communauté</a>
+      </div>
+    </div>
+    <small>Contenu éducatif, sans promesse de rendement. [Mentions légales et contact à compléter]</small>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

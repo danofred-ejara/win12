@@ -1,0 +1,114 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3600,
+      "title": "Accueil",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Patrimoine.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 3200,
+      "title": "Patrimoine",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Business.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 2600,
+      "title": "Business",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Simulateur.dc.html",
+      "x": 0,
+      "y": 3720,
+      "w": 1440,
+      "h": 2400,
+      "title": "Simulateur",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Programme.dc.html",
+      "x": 1520,
+      "y": 3720,
+      "w": 1440,
+      "h": 3000,
+      "title": "Programme 12 mois",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Communaute.dc.html",
+      "x": 3040,
+      "y": 3720,
+      "w": 1440,
+      "h": 3000,
+      "title": "Communauté",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Accueil_Marketing.dc.html",
+      "x": -37,
+      "y": 6867,
+      "w": 1440,
+      "h": 3500,
+      "title": "Accueil – Marketing",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Accueil_Fusion.dc.html",
+      "x": 1520,
+      "y": 6840,
+      "w": 1440,
+      "h": 4200,
+      "title": "Accueil – Fusion (proposition finale)",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "titre",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "WIN12 | by Ejara – Maquettes du site (6 pages animées)",
+      "kind": "title1"
+    },
+    {
+      "id": "variante",
+      "x": 0,
+      "y": 6640,
+      "w": 360,
+      "text": "Variante Accueil – Marketing (selon le document du service marketing). L'accueil d'origine est conservé en haut à gauche.",
+      "fill": "purple"
+    },
+    {
+      "id": "fusion",
+      "x": 1520,
+      "y": 6640,
+      "w": 360,
+      "text": "Accueil – Fusion : le fil narratif du marketing + les parcours, le programme et la communauté de la première proposition.",
+      "fill": "green"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
